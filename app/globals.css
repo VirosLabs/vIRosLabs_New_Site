@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* (Opcional) Tema customizado via CSS variables - Tailwind v4 */
+@theme {
+  --color-brand-dark: #0A192F;
+  --color-brand-blue: #0055FF;
+  --color-brand-light: #F8F9FA;
+  --font-sans: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
