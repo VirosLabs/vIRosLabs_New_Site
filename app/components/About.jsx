@@ -43,8 +43,8 @@ export default function About() {
           className="grid grid-cols-2 gap-4"
         >
           {[
-            { n: "50+", l: "Projetos entregues" },
-            { n: "30+", l: "Clientes satisfeitos" },
+            { n: "5+", l: "Projetos entregues" },
+            { n: "3+", l: "Clientes satisfeitos" },
             { n: "5+", l: "Anos de experiência" },
             { n: "100%", l: "Dedicação" },
           ].map((s, i) => (
