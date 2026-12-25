@@ -54,7 +54,7 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center text-white">
         <p className="text-brand-blue font-semibold tracking-widest uppercase mb-4 text-sm">
-          ViRoS Lab's - Programação & Inovação
+          vIRos Lab's - Programação & Inovação
         </p>
 
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight">

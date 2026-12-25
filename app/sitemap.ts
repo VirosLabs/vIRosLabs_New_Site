@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: SITE_URL.toString(),
       changeFrequency: "monthly",
       priority: 1,
+      lastModified: new Date(),
     },
   ];
 }

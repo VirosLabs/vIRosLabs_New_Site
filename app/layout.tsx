@@ -18,6 +18,18 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  keywords: [
+    "desenvolvimento de software Angola",
+    "empresa de tecnologia Angola",
+    "criação de websites Angola",
+    "desenvolvimento de aplicações móveis Angola",
+    "sistemas personalizados Angola",
+    "desenvolvimento web Luanda",
+    "apps Android iOS Angola",
+    "programação Luanda",
+    "vIRos Lab's",
+  ],
+  category: "technology",
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -46,7 +58,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/programacao.jpg",
-        alt: "Desenvolvimento de software na ViRoS Lab's",
+        alt: "Desenvolvimento de software na vIRos Lab's",
       },
     ],
   },
@@ -71,6 +83,20 @@ export default function RootLayout({
         url: SITE_URL.toString(),
         image: `${SITE_URL}programacao.jpg`,
         description: SITE_DESCRIPTION,
+        slogan: "Ideias que viram software",
+        knowsAbout: [
+          "Desenvolvimento de websites",
+          "Aplicações móveis",
+          "Aplicações Android",
+          "Aplicações iOS",
+          "Sistemas personalizados",
+          "E-commerce",
+          "Jogos",
+          "Plataformas web",
+          "Cloud",
+          "DevOps",
+          "Consultoria tecnológica",
+        ],
         telephone: "+244 929 277 043",
         email: "geral@viroslabs.com",
         address: {
@@ -83,6 +109,32 @@ export default function RootLayout({
           { "@type": "Place", name: "Atendimento remoto global" },
         ],
         sameAs: SOCIAL_PROFILES,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Serviços de desenvolvimento de software",
+          itemListElement: [
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Criação de websites e landing pages" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Desenvolvimento de aplicações móveis Android e iOS" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Desenvolvimento de sistemas e plataformas sob medida" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Criação de lojas e-commerce" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Desenvolvimento de jogos" } },
+            { "@type": "Offer", itemOffered: { "@type": "Service", name: "Cloud, DevOps e consultoria tecnológica" } },
+          ],
+        },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "07:30",
+            closes: "17:00",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: "Saturday",
+            opens: "07:30",
+            closes: "13:00",
+          },
+        ],
         contactPoint: [
           {
             "@type": "ContactPoint",

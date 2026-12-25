@@ -9,7 +9,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const whatsappLink = `https://wa.me/244929277043?text=${encodeURIComponent(
-    "Olá ViRoS Lab's, quero um orçamento!"
+    "Olá vIRos Lab's, quero um orçamento!"
   )}`;
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function Header() {
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2"
-          aria-label="ViRoS Lab's - página inicial"
+          aria-label="vIRos Lab's - página inicial"
         >
           <Image
             src="/viros.jpg"
