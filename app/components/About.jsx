@@ -20,7 +20,7 @@ export default function About() {
         >
           <p className="text-brand-blue font-semibold uppercase tracking-widest text-sm mb-2">Sobre Nós</p>
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Somos o <span className="text-brand-blue">vIRos Lab's</span> - o laboratório onde ideias viram software.
+            Somos o <span className="text-brand-blue">vIRos Lab&apos;s</span> - o laboratório onde ideias viram software.
           </h2>
           <p className="text-gray-300 leading-relaxed mb-6">
             Nascemos da paixão por resolver problemas com tecnologia. Do primeiro rascunho ao deploy final,

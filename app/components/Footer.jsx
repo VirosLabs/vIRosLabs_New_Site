@@ -1,7 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { Facebook, Instagram } from "lucide-react";
 
 export default function Footer() {
+  function openCookieSettings() {
+    window.dispatchEvent(new Event("viroslabs-open-cookie-settings"));
+  }
+
   return (
     <footer className="bg-brand-dark text-white py-12">
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8">
@@ -10,7 +16,7 @@ export default function Footer() {
             <span>v</span>
             <span className="text-brand-blue">IR</span>
             <span>os</span>
-            <span className="text-[10px] block tracking-widest mt-[-4px]">LAB'S</span>
+            <span className="text-[10px] block tracking-widest mt-[-4px]">LAB&apos;S</span>
           </div>
           <p className="text-sm text-gray-400">Programação, inovação e soluções digitais sob medida.</p>
         </div>
@@ -61,7 +67,14 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 mt-12 pt-6 border-t border-white/10 text-sm text-gray-500 text-center">
-        © {new Date().getFullYear()} vIRos Lab's. Todos os direitos reservados.
+        <div>© {new Date().getFullYear()} vIRos Lab&apos;s. Todos os direitos reservados.</div>
+        <button
+          type="button"
+          onClick={openCookieSettings}
+          className="mt-3 text-gray-400 underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          Gerir cookies e privacidade
+        </button>
       </div>
     </footer>
   );

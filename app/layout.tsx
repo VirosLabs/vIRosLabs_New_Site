@@ -3,18 +3,20 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import {
   SITE_DESCRIPTION,
+  SITE_ALTERNATE_NAMES,
   SITE_NAME,
   SITE_URL,
   SOCIAL_PROFILES,
 } from "./site-config";
 import MotionProvider from "./components/MotionProvider";
+import CookieConsent from "./components/CookieConsent";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
   title: {
-    default: `${SITE_NAME} | Websites, Apps e Sistemas em Angola`,
+    default: `${SITE_NAME} (Viros Labs) | Websites, Apps e Sistemas em Angola`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
@@ -27,7 +29,8 @@ export const metadata: Metadata = {
     "desenvolvimento web Luanda",
     "apps Android iOS Angola",
     "programação Luanda",
-    "vIRos Lab's",
+    SITE_NAME,
+    ...SITE_ALTERNATE_NAMES,
   ],
   category: "technology",
   applicationName: SITE_NAME,
@@ -68,6 +71,11 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: ["/programacao.jpg"],
   },
+  icons: {
+    icon: "/viros.jpg",
+    shortcut: "/viros.jpg",
+    apple: "/viros.jpg",
+  },
 };
 
 export default function RootLayout({
@@ -80,6 +88,7 @@ export default function RootLayout({
         "@type": "ProfessionalService",
         "@id": `${SITE_URL}#organization`,
         name: SITE_NAME,
+        alternateName: SITE_ALTERNATE_NAMES,
         url: SITE_URL.toString(),
         image: `${SITE_URL}programacao.jpg`,
         description: SITE_DESCRIPTION,
@@ -156,6 +165,7 @@ export default function RootLayout({
         "@id": `${SITE_URL}#website`,
         url: SITE_URL.toString(),
         name: SITE_NAME,
+        alternateName: SITE_ALTERNATE_NAMES,
         inLanguage: "pt-AO",
         publisher: { "@id": `${SITE_URL}#organization` },
       },
@@ -172,6 +182,7 @@ export default function RootLayout({
           }}
         />
         <MotionProvider>{children}</MotionProvider>
+        <CookieConsent />
       </body>
     </html>
   );
