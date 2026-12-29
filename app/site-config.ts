@@ -8,7 +8,7 @@ export const SITE_ALTERNATE_NAMES = [
   "VirosLabs",
 ];
 export const SITE_DESCRIPTION =
-  "vIRos Lab's (também conhecida como Viros Labs) é uma empresa de desenvolvimento de software em Luanda, Angola. Cria websites, aplicações móveis, sistemas personalizados, e-commerce, jogos, plataformas web e soluções digitais para empresas.";
+  "vIRos Lab's (também conhecida como Viros Labs) é uma empresa de desenvolvimento de software em Luanda, Angola. Cria websites, aplicações móveis, sistemas personalizados, e-commerce, plataformas web e soluções digitais para empresas.";
 export const SOCIAL_PROFILES = [
   "https://www.facebook.com/profile.php?id=61591522237002",
   "https://www.instagram.com/viroslabs/",

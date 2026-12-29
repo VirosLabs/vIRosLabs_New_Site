@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 
 const points = [
-  "Equipa multidisciplinar de developers, designers e game devs",
+  "Equipa multidisciplinar de developers e designers",
   "Metodologias ágeis e entregas contínuas",
   "Código limpo, escalável e documentado",
   "Suporte pós-lançamento e manutenção",

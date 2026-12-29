@@ -7,7 +7,6 @@ import Image from "next/image";
 const projects = [
   { title: "E-commerce FashionX", category: "Website", image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80", link: "#" },
   { title: "App FitTrack", category: "Mobile", image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80", link: "#" },
-  { title: "Jogo SpaceRunner", category: "Jogo", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80", link: "#" },
   { title: "Sistema ERP GestorPro", category: "Sistema", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80", link: "#" },
   { title: "Plataforma EduLearn", category: "Website", image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80", link: "#" },
   { title: "App Delivery Rápido", category: "Mobile", image: "https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=800&q=80", link: "#" },

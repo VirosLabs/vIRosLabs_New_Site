@@ -15,11 +15,6 @@ const slides = [
     sub: "Apps mobile nativos e multiplataforma.",
   },
   {
-    image: "/gamaes.jpg",
-    word: "Jogos",
-    sub: "Experiências interativas e gamificação.",
-  },
-  {
     image: "/sistemas.jpg",
     word: "Sistemas",
     sub: "Softwares sob medida para a sua empresa.",
