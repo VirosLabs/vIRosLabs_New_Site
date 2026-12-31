@@ -1,14 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { Globe, Smartphone, Database, Cloud, Code2 } from "lucide-react";
-
-const services = [
-  { icon: <Globe size={32} />, title: "Websites & Landing Pages", desc: "Sites institucionais, e-commerce e landing pages de alta conversão." },
-  { icon: <Smartphone size={32} />, title: "Apps Mobile", desc: "Aplicações nativas e multiplataforma (iOS e Android)." },
-  { icon: <Database size={32} />, title: "Sistemas Sob Medida", desc: "ERPs, CRMs e plataformas personalizadas para o seu negócio." },
-  { icon: <Cloud size={32} />, title: "Cloud & DevOps", desc: "Infraestrutura escalável, deploy e manutenção contínua." },
-  { icon: <Code2 size={32} />, title: "Consultoria Tech", desc: "Arquitetura de software, auditoria e mentoria técnica." },
-];
+import { services } from "../../lib/content";
 
 export default function Services() {
   return (

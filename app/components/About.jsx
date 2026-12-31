@@ -1,13 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
-
-const points = [
-  "Equipa multidisciplinar de developers e designers",
-  "Metodologias ágeis e entregas contínuas",
-  "Código limpo, escalável e documentado",
-  "Suporte pós-lançamento e manutenção",
-];
+import { aboutPoints, stats } from "../../lib/content";
 
 export default function About() {
   return (
@@ -27,7 +21,7 @@ export default function About() {
             transformamos conceitos em produtos digitais robustos, com foco em performance, usabilidade e inovação.
           </p>
           <ul className="space-y-3">
-            {points.map((p, i) => (
+            {aboutPoints.map((p, i) => (
               <li key={i} className="flex items-start gap-3 text-gray-200">
                 <CheckCircle2 className="text-brand-blue shrink-0 mt-0.5" size={20} />
                 <span>{p}</span>
@@ -42,12 +36,7 @@ export default function About() {
           viewport={{ once: true, amount: 0.15 }}
           className="grid grid-cols-2 gap-4"
         >
-          {[
-            { n: "5+", l: "Projetos entregues" },
-            { n: "3+", l: "Clientes satisfeitos" },
-            { n: "5+", l: "Anos de experiência" },
-            { n: "100%", l: "Dedicação" },
-          ].map((s, i) => (
+          {stats.map((s, i) => (
             <div
               key={i}
               className="bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:border-brand-blue transition-colors"

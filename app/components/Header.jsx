@@ -4,26 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { NAV_LINKS, WHATSAPP_LINK } from "../site-config";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const whatsappLink = `https://wa.me/244929277043?text=${encodeURIComponent(
-    "Olá vIRos Lab's, quero um orçamento!"
-  )}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const links = [
-    { href: "#servicos", label: "Serviços" },
-    { href: "#projetos", label: "Projetos" },
-    { href: "#sobre", label: "Sobre" },
-    { href: "#contacto", label: "Contacto" },
-  ];
 
   return (
     <header
@@ -63,7 +54,7 @@ export default function Header() {
           aria-label="Navegação principal"
           className="hidden items-center gap-1 rounded-full bg-slate-100/80 p-1.5 lg:flex"
         >
-          {links.map((link) => (
+          {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -75,7 +66,7 @@ export default function Header() {
         </nav>
 
         <a
-          href={whatsappLink}
+          href={WHATSAPP_LINK}
           target="_blank"
           rel="noopener noreferrer"
           className="hidden shrink-0 items-center gap-2 rounded-full bg-brand-blue px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-blue/20 transition-all hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-brand-blue/30 lg:inline-flex"
@@ -108,7 +99,7 @@ export default function Header() {
             className="overflow-hidden border-t border-slate-100 bg-white px-5 py-5 shadow-lg lg:hidden sm:px-6"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1">
-              {links.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
@@ -119,7 +110,7 @@ export default function Header() {
                 </a>
               ))}
               <a
-                href={whatsappLink}
+                href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}

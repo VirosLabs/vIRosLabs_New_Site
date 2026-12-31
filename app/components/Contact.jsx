@@ -2,180 +2,51 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { MessageCircle, Mail, MapPin, Clock } from "lucide-react";
+import { CONTACT_EMAILS, WHATSAPP_LINK } from "../site-config";
+import {
+  getCurrentOpeningStatus,
+  formatMinutes,
+  OPENING_HOURS,
+} from "../../lib/holidays";
 
-function padDate(value) {
-  return String(value).padStart(2, "0");
-}
+import { services } from "../../lib/content";
 
-function toDateKey(year, month, day) {
-  return `${year}-${padDate(month)}-${padDate(day)}`;
-}
-
-function getEasterSunday(year) {
-  const a = year % 19;
-  const b = Math.floor(year / 100);
-  const c = year % 100;
-  const d = Math.floor(b / 4);
-  const e = b % 4;
-  const f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3);
-  const h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4);
-  const k = c % 4;
-  const l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const month = Math.floor((h + l - 7 * m + 114) / 31);
-  const day = ((h + l - 7 * m + 114) % 31) + 1;
-  return new Date(Date.UTC(year, month - 1, day));
-}
-
-function addUtcDays(date, days) {
-  const result = new Date(date);
-  result.setUTCDate(result.getUTCDate() + days);
-  return result;
-}
-
-function getWeekdayNumber(shortName) {
-  return {
-    Sun: 0,
-    Mon: 1,
-    Tue: 2,
-    Wed: 3,
-    Thu: 4,
-    Fri: 5,
-    Sat: 6,
-  }[shortName];
-}
-
-function getAngolaHoliday(dateKey) {
-  const year = Number(dateKey.slice(0, 4));
-  const easter = getEasterSunday(year);
-  const [monthName, dayName] = dateKey.slice(5).split("-");
-  const monthNames = [
-    "Jan",
-    "Fev",
-    "Mar",
-    "Abr",
-    "Mai",
-    "Jun",
-    "Jul",
-    "Ago",
-    "Set",
-    "Out",
-    "Nov",
-    "Dez",
-  ];
-  const dateLabel = `${Number(dayName)} ${monthNames[Number(monthName) - 1]}`;
-
-  const fixedHolidays = [
-    [1, 1, "Ano Novo", "Feriado nacional e internacional"],
-    [2, 4, "Dia dos Mártires da Colonização", "Feriado nacional"],
-    [3, 8, "Dia da Mulher", "Feriado nacional e internacional"],
-    [4, 4, "Dia da Paz", "Feriado nacional"],
-    [4, 5, "Fundação da vIRos Lab's", "Aniversário da empresa"],
-    [5, 1, "Dia do Trabalhador", "Feriado nacional e internacional"],
-    [6, 1, "Dia Mundial da Criança", "Feriado internacional"],
-    [7, 25, "Dia da Criança Africana", "Feriado internacional"],
-    [9, 17, "Dia dos Heróis", "Feriado nacional"],
-    [11, 2, "Dia dos Fiéis Defuntos", "Feriado nacional"],
-    [11, 11, "Dia da Independência", "Feriado nacional"],
-    [12, 25, "Natal e Dia da Família", "Feriado nacional e internacional"],
-  ];
-
-  const easterHolidays = [
-    [addUtcDays(easter, -2), "Sexta-feira Santa"],
-    [easter, "Domingo de Páscoa"],
-    [addUtcDays(easter, -48), "Carnaval"],
-  ];
-
-  for (const [month, day, name, type] of fixedHolidays) {
-    if (dateKey === toDateKey(year, month, day)) {
-      return {
-        date: dateLabel,
-        name,
-        type,
-      };
-    }
-  }
-
-  for (const [date, name] of easterHolidays) {
-    if (
-      dateKey ===
-      toDateKey(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate())
-    ) {
-      return {
-        date: dateLabel,
-        name,
-        type: "Feriado nacional",
-      };
-    }
-  }
-  return null;
-}
+const SERVICES_OPTIONS = services.map((service) => service.title);
 
 export default function Contact() {
-  const whatsappNumber = "244929277043";
-  const emails = [
-    { address: "geral@viroslabs.com", label: "Informações gerais" },
-    { address: "contacto@viroslabs.com", label: "Contacto e orçamentos" },
-    { address: "suporte@viroslabs.com", label: "Suporte técnico" },
-  ];
-
-  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    "Olá vIRos Lab's! Gostaria de solicitar um orçamento para um projeto."
-  )}`;
-
   const [openingStatus, setOpeningStatus] = useState(null);
 
   useEffect(() => {
     const updateOpeningStatus = () => {
-      const now = new Date();
-      const parts = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Africa/Luanda",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        weekday: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-        hourCycle: "h23",
-      }).formatToParts(now);
-
-      const values = Object.fromEntries(
-        parts
-          .filter((part) => part.type !== "literal")
-          .map((part) => [part.type, part.value])
-      );
-
-      const dateKey = `${values.year}-${values.month}-${values.day}`;
-      const minutes = Number(values.hour) * 60 + Number(values.minute);
-      const holiday = getAngolaHoliday(dateKey);
-      const weekday = getWeekdayNumber(values.weekday);
-
-      let isOpen = false;
-      let closesAt = null;
-
-      if (!holiday && weekday >= 1 && weekday <= 5) {
-        isOpen = minutes >= 7 * 60 + 30 && minutes < 17 * 60;
-        closesAt = "17h00";
-      } else if (!holiday && weekday === 6) {
-        isOpen = minutes >= 7 * 60 + 30 && minutes < 13 * 60;
-        closesAt = "13h00";
-      }
-
-      setOpeningStatus({
-        isOpen,
-        holiday,
-        weekday,
-        minutes,
-        closesAt,
-      });
+      setOpeningStatus(getCurrentOpeningStatus());
     };
 
     updateOpeningStatus();
     const intervalId = window.setInterval(updateOpeningStatus, 60_000);
     return () => window.clearInterval(intervalId);
   }, []);
+
+  const [form, setForm] = useState({ name: "", email: "", service: "", message: "" });
+  const [formStatus, setFormStatus] = useState("idle");
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    setFormStatus("sending");
+
+    fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Falha ao enviar");
+        }
+        setForm({ name: "", email: "", service: "", message: "" });
+        setFormStatus("sent");
+      })
+      .catch(() => setFormStatus("error"));
+  }
 
   return (
     <section id="contacto" className="py-24 bg-brand-light">
@@ -190,7 +61,7 @@ export default function Contact() {
 
         <div className="grid md:grid-cols-2 gap-6">
           <motion.a
-            href={whatsappLink}
+            href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, y: 20 }}
@@ -219,7 +90,7 @@ export default function Contact() {
             <h3 className="text-2xl font-bold mb-2 text-brand-dark">E-mail</h3>
             <p className="mb-4 text-gray-600">Escolha o endereço mais adequado ao seu pedido.</p>
             <ul className="space-y-3">
-              {emails.map(({ address, label }) => (
+              {CONTACT_EMAILS.map(({ address, label }) => (
                 <li key={address}>
                   <a
                     href={`mailto:${address}`}
@@ -278,13 +149,17 @@ export default function Contact() {
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Segunda a sexta
                 </p>
-                <p className="mt-1 text-base font-bold text-brand-dark">07:30 - 17:00</p>
+                <p className="mt-1 text-base font-bold text-brand-dark">
+                  {formatMinutes(OPENING_HOURS.weekdays.start)} - {formatMinutes(OPENING_HOURS.weekdays.end)}
+                </p>
               </div>
               <div className="bg-white px-5 py-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                   Sábado
                 </p>
-                <p className="mt-1 text-base font-bold text-brand-dark">07:30 - 13:00</p>
+                <p className="mt-1 text-base font-bold text-brand-dark">
+                  {formatMinutes(OPENING_HOURS.saturday.start)} - {formatMinutes(OPENING_HOURS.saturday.end)}
+                </p>
               </div>
             </div>
 
@@ -313,6 +188,87 @@ export default function Contact() {
             ) : null}
           </div>
         </div>
+
+        <form
+          onSubmit={handleSubmit}
+          className="mt-12 grid gap-4 rounded-2xl border border-gray-100 bg-white p-6 md:grid-cols-2 md:gap-6"
+        >
+          <div>
+            <label htmlFor="contact-name" className="block text-sm font-semibold text-brand-dark mb-1">
+              Nome
+            </label>
+            <input
+              id="contact-name"
+              type="text"
+              required
+              value={form.name}
+              onChange={(event) => setForm({ ...form, name: event.target.value })}
+              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-brand-blue focus:outline-none"
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-email" className="block text-sm font-semibold text-brand-dark mb-1">
+              E-mail
+            </label>
+            <input
+              id="contact-email"
+              type="email"
+              required
+              value={form.email}
+              onChange={(event) => setForm({ ...form, email: event.target.value })}
+              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-brand-blue focus:outline-none"
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-service" className="block text-sm font-semibold text-brand-dark mb-1">
+              Serviço
+            </label>
+            <select
+              id="contact-service"
+              required
+              value={form.service}
+              onChange={(event) => setForm({ ...form, service: event.target.value })}
+              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-brand-blue focus:outline-none"
+            >
+              <option value="">Selecione</option>
+              {SERVICES_OPTIONS.map((service) => (
+                <option key={service} value={service}>{service}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="contact-message" className="block text-sm font-semibold text-brand-dark mb-1">
+              Mensagem
+            </label>
+            <textarea
+              id="contact-message"
+              required
+              rows={3}
+              value={form.message}
+              onChange={(event) => setForm({ ...form, message: event.target.value })}
+              className="w-full rounded-lg border border-gray-200 px-4 py-3 text-sm focus:border-brand-blue focus:outline-none"
+            />
+          </div>
+          <div className="flex items-end">
+            <button
+              type="submit"
+              disabled={formStatus === "sending"}
+              className="rounded-full bg-brand-blue px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-blue/20 transition-all hover:bg-blue-700 disabled:opacity-60"
+            >
+              {formStatus === "sending" ? "A enviar..." : "Enviar mensagem"}
+            </button>
+          </div>
+        </form>
+        {formStatus === "sent" && (
+          <p className="mt-4 text-sm font-semibold text-green-700">
+            Obrigado! A sua mensagem foi enviada.
+          </p>
+        )}
+        {formStatus === "error" && (
+          <p className="mt-4 text-sm font-semibold text-red-600">
+            Não foi possível enviar. Tente novamente mais tarde.
+          </p>
+        )}
       </div>
     </section>
   );

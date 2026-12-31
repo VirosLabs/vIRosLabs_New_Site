@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Facebook, Instagram } from "lucide-react";
+import { NAV_LINKS, SOCIAL_PROFILES } from "../site-config";
 
 export default function Footer() {
   function openCookieSettings() {
@@ -24,10 +25,9 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold mb-4">Navegação</h4>
           <ul className="space-y-2 text-sm text-gray-400">
-            <li><Link href="#servicos" className="hover:text-brand-blue">Serviços</Link></li>
-            <li><Link href="#projetos" className="hover:text-brand-blue">Projetos</Link></li>
-            <li><Link href="#sobre" className="hover:text-brand-blue">Sobre</Link></li>
-            <li><Link href="#contacto" className="hover:text-brand-blue">Contacto</Link></li>
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}><Link href={link.href} className="hover:text-brand-blue">{link.label}</Link></li>
+            ))}
           </ul>
         </div>
 
@@ -43,24 +43,21 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold mb-4">Siga-nos</h4>
           <div className="flex gap-4">
-            <a
-              href="https://www.facebook.com/profile.php?id=61591522237002"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-brand-blue"
-              aria-label="Facebook"
-            >
-              <Facebook size={20} />
-            </a>
-            <a
-              href="https://www.instagram.com/viroslabs/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-brand-blue"
-              aria-label="Instagram"
-            >
-              <Instagram size={20} />
-            </a>
+            {SOCIAL_PROFILES.map((url) => {
+              const Icon = url.includes("facebook") ? Facebook : Instagram;
+              return (
+                <a
+                  key={url}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-brand-blue"
+                  aria-label={url.includes("facebook") ? "Facebook" : "Instagram"}
+                >
+                  <Icon size={20} />
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>

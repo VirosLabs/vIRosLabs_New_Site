@@ -2,31 +2,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-
-const slides = [
-  {
-    image: "/programacao.jpg",
-    word: "Websites",
-    sub: "Sites modernos, rápidos e otimizados para SEO.",
-  },
-  {
-    image: "/aplicativos.jpg",
-    word: "Aplicativos",
-    sub: "Apps mobile nativos e multiplataforma.",
-  },
-  {
-    image: "/sistemas.jpg",
-    word: "Sistemas",
-    sub: "Softwares sob medida para a sua empresa.",
-  },
-];
+import { heroSlides } from "../../lib/content";
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % slides.length);
+      setIndex((prev) => (prev + 1) % heroSlides.length);
     }, 8000);
     return () => clearInterval(timer);
   }, []);
@@ -41,7 +24,7 @@ export default function Hero() {
           exit={{ opacity: 0, scale: 1.02 }}
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${slides[index].image})` }}
+          style={{ backgroundImage: `url(${heroSlides[index].image})` }}
         >
           <div className="absolute inset-0 bg-brand-dark/80" />
         </motion.div>
@@ -56,14 +39,14 @@ export default function Hero() {
           Criamos{" "}
           <AnimatePresence mode="wait">
             <motion.span
-              key={slides[index].word}
+              key={heroSlides[index].word}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="text-brand-blue inline-block"
             >
-              {slides[index].word}
+              {heroSlides[index].word}
             </motion.span>
           </AnimatePresence>
           <br />
@@ -72,14 +55,14 @@ export default function Hero() {
 
         <AnimatePresence mode="wait">
           <motion.p
-            key={slides[index].sub}
+            key={heroSlides[index].sub}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -5 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto"
           >
-            {slides[index].sub}
+            {heroSlides[index].sub}
           </motion.p>
         </AnimatePresence>
 
@@ -99,7 +82,7 @@ export default function Hero() {
         </div>
 
         <div className="flex gap-2 justify-center mt-12">
-          {slides.map((_, i) => (
+          {heroSlides.map((_, i) => (
             <button
               key={i}
               onClick={() => setIndex(i)}

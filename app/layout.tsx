@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import {
+  CONTACT_EMAILS,
   SITE_DESCRIPTION,
   SITE_ALTERNATE_NAMES,
   SITE_NAME,
   SITE_URL,
   SOCIAL_PROFILES,
 } from "./site-config";
+import { getOpeningHoursSpecification } from "../lib/holidays";
 import MotionProvider from "./components/MotionProvider";
 import CookieConsent from "./components/CookieConsent";
 
@@ -128,35 +130,14 @@ export default function RootLayout({
             { "@type": "Offer", itemOffered: { "@type": "Service", name: "Cloud, DevOps e consultoria tecnológica" } },
           ],
         },
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            opens: "07:30",
-            closes: "17:00",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: "Saturday",
-            opens: "07:30",
-            closes: "13:00",
-          },
-        ],
-        contactPoint: [
-          {
-            "@type": "ContactPoint",
-            telephone: "+244 929 277 043",
-            email: "contacto@viroslabs.com",
-            contactType: "sales",
-            availableLanguage: "Portuguese",
-          },
-          {
-            "@type": "ContactPoint",
-            email: "suporte@viroslabs.com",
-            contactType: "technical support",
-            availableLanguage: "Portuguese",
-          },
-        ],
+        openingHoursSpecification: getOpeningHoursSpecification(),
+        contactPoint: CONTACT_EMAILS.map(({ address, contactType, telephone }) => ({
+          "@type": "ContactPoint",
+          ...(telephone ? { telephone } : {}),
+          email: address,
+          contactType,
+          availableLanguage: "Portuguese",
+        })),
       },
       {
         "@type": "WebSite",

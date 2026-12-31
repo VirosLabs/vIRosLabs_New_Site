@@ -34,3 +34,24 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Scripts
+
+- `npm run dev` — desenvolvimento
+- `npm run build` — build de produção
+- `npm run start` — servidor de produção
+- `npm run lint` — lint (ESLint)
+- `npm run lint:fix` — lint com correção automática
+- `npm run typecheck` — verificação de tipos (tsc)
+- `npm run test` — testes unitários (Vitest)
+- `npm run format` — formatação com Prettier
+- `npm run format:check` — verificação de formatação
+
+## Automação
+
+- **CI**: `.github/workflows/ci.yml` roda lint, typecheck, testes e build em push/PR.
+- **Deploy**: `.github/workflows/deploy.yml` faz deploy no Vercel quando há push em `main` (requer os secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID`).
+- **Formulário de contacto**: a rota `POST /api/contact` recebe os envios do formulário da secção "Contacto". Configure a variável `CONTACT_WEBHOOK_URL` (ex.: Formspree, Make, n8n) para receber os dados.
+- **Dados centralizados**: WhatsApp, e-mails, navegação, horários, feriados e conteúdo (serviços, projetos, slides, sobre) vivem em `app/site-config.ts`, `lib/holidays.ts` e `lib/content.tsx`.
+- **Sitemap**: gerado a partir de `app/routes.ts`.
+- **Prospecção**: `docs/prospects.md` lista empresas/instituições sem site/sistema e as propostas correspondentes.
